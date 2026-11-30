@@ -1,6 +1,6 @@
 # Fortune in One Breath
 
-> Attention never comes back, so spend it on what loves you.
+> Attention is your only daylight, so spend it on what loves you.
 
 One-sentence fortune for a person living in 2026 — a make.fun bounty entry.
 

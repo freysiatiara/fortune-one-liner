@@ -9,7 +9,7 @@ Standard library only. No network access.
 
 import os
 
-FORTUNE = "Attention never comes back, so spend it on what loves you."
+FORTUNE = "Attention is your only daylight, so spend it on what loves you."
 
 
 def resolve_output_path() -> str:
@@ -48,6 +48,12 @@ def main() -> None:
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(line)
     os.chmod(path, 0o644)
+    # Read-back check: the file on disk must hold exactly the validated
+    # fortune, at the required mode, or the entry is not trustworthy.
+    with open(path, "r", encoding="utf-8") as handle:
+        written = handle.read()
+    assert written == line, "written entry differs from the validated fortune"
+    assert (os.stat(path).st_mode & 0o777) == 0o644, "entry must be mode 0644"
 
 
 if __name__ == "__main__":
